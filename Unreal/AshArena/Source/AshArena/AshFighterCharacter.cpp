@@ -19,10 +19,11 @@ AAshFighterCharacter::AAshFighterCharacter()
 
     GetCharacterMovement()->bOrientRotationToMovement = true;
     GetCharacterMovement()->RotationRate = FRotator(0.0f, 540.0f, 0.0f);
-    GetCharacterMovement()->MaxWalkSpeed = 360.0f;
+    GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
     GetCharacterMovement()->BrakingDecelerationWalking = 1800.0f;
     GetCharacterMovement()->GroundFriction = 8.0f;
     GetCharacterMovement()->MaxAcceleration = 1800.0f;
+    GetCharacterMovement()->AirControl = 0.35f;
 
     CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
     CameraBoom->SetupAttachment(GetRootComponent());
@@ -39,7 +40,7 @@ AAshFighterCharacter::AAshFighterCharacter()
     FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
     FollowCamera->bUsePawnControlRotation = false;
 
-    // Temporary in-engine proxy so the pawn is visible before a licensed character asset is added.
+    // Temporary visible proxy only; assign a licensed skeletal mesh and Animation Blueprint for final character art.
     UStaticMesh* CapsuleMesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Capsule.Capsule"));
     UStaticMesh* SphereMesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
     auto AddProxyPart = [this](const TCHAR* Name, UStaticMesh* Mesh, const FVector& Location, const FVector& Scale)
@@ -66,6 +67,10 @@ void AAshFighterCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInpu
     PlayerInputComponent->BindAxis(TEXT("Turn"), this, &APawn::AddControllerYawInput);
     PlayerInputComponent->BindAxis(TEXT("LookUp"), this, &APawn::AddControllerPitchInput);
     PlayerInputComponent->BindAction(TEXT("Attack"), IE_Pressed, this, &AAshFighterCharacter::Attack);
+    PlayerInputComponent->BindAction(TEXT("Jump"), IE_Pressed, this, &ACharacter::Jump);
+    PlayerInputComponent->BindAction(TEXT("Jump"), IE_Released, this, &ACharacter::StopJumping);
+    PlayerInputComponent->BindAction(TEXT("Sprint"), IE_Pressed, this, &AAshFighterCharacter::StartSprint);
+    PlayerInputComponent->BindAction(TEXT("Sprint"), IE_Released, this, &AAshFighterCharacter::StopSprint);
 }
 
 void AAshFighterCharacter::MoveForward(float Value)
@@ -80,6 +85,16 @@ void AAshFighterCharacter::MoveRight(float Value)
     if (!Controller || FMath::IsNearlyZero(Value)) return;
     const FRotator YawRotation(0.0f, Controller->GetControlRotation().Yaw, 0.0f);
     AddMovementInput(FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y), Value);
+}
+
+void AAshFighterCharacter::StartSprint()
+{
+    GetCharacterMovement()->MaxWalkSpeed = SprintSpeed;
+}
+
+void AAshFighterCharacter::StopSprint()
+{
+    GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
 }
 
 void AAshFighterCharacter::Attack()

@@ -13,7 +13,7 @@ public:
 protected:
     virtual void BeginPlay() override;
 private:
-    void AddBlock(const FVector& Location, const FVector& Size, const FRotator& Rotation, UStaticMesh* Mesh);
+    void AddBlock(const FVector& Location, const FVector& Size, const FRotator& Rotation, UStaticMesh* Mesh, const FLinearColor& Color);
     UPROPERTY()
     TObjectPtr<USceneComponent> SceneRoot;
 };

@@ -17,12 +17,18 @@ protected:
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
     void MoveForward(float Value);
     void MoveRight(float Value);
+    void StartSprint();
+    void StopSprint();
     void Attack();
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Camera")
     TObjectPtr<UCameraComponent> FollowCamera;
+    UPROPERTY(EditDefaultsOnly, Category="Movement", meta=(ClampMin="100.0", ClampMax="800.0"))
+    float WalkSpeed = 360.0f;
+    UPROPERTY(EditDefaultsOnly, Category="Movement", meta=(ClampMin="100.0", ClampMax="1000.0"))
+    float SprintSpeed = 620.0f;
     UPROPERTY(EditDefaultsOnly, Category="Combat", meta=(ClampMin="50.0", ClampMax="500.0"))
     float AttackRange = 190.0f;
     UPROPERTY(EditDefaultsOnly, Category="Combat", meta=(ClampMin="1.0", ClampMax="100.0"))
