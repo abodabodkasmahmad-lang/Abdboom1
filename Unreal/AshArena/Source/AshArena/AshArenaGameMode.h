@@ -10,4 +10,5 @@ class ASHARENA_API AAshArenaGameMode : public AGameModeBase
     GENERATED_BODY()
 public:
     AAshArenaGameMode();
+    virtual void StartPlay() override;
 };

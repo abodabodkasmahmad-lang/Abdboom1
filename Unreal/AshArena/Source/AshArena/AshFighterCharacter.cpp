@@ -1,11 +1,14 @@
 #include "AshFighterCharacter.h"
 #include "Camera/CameraComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "DrawDebugHelpers.h"
+#include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/PlayerController.h"
-#include "Components/CapsuleComponent.h"
+#include "Kismet/GameplayStatics.h"
 
 AAshFighterCharacter::AAshFighterCharacter()
 {
@@ -19,6 +22,7 @@ AAshFighterCharacter::AAshFighterCharacter()
     GetCharacterMovement()->MaxWalkSpeed = 360.0f;
     GetCharacterMovement()->BrakingDecelerationWalking = 1800.0f;
     GetCharacterMovement()->GroundFriction = 8.0f;
+    GetCharacterMovement()->MaxAcceleration = 1800.0f;
 
     CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
     CameraBoom->SetupAttachment(GetRootComponent());
@@ -34,6 +38,23 @@ AAshFighterCharacter::AAshFighterCharacter()
     FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
     FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
     FollowCamera->bUsePawnControlRotation = false;
+
+    // Temporary in-engine proxy so the pawn is visible before a licensed character asset is added.
+    UStaticMesh* CapsuleMesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Capsule.Capsule"));
+    UStaticMesh* SphereMesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    auto AddProxyPart = [this](const TCHAR* Name, UStaticMesh* Mesh, const FVector& Location, const FVector& Scale)
+    {
+        if (!Mesh) return;
+        UStaticMeshComponent* Part = CreateDefaultSubobject<UStaticMeshComponent>(FName(Name));
+        Part->SetupAttachment(GetRootComponent());
+        Part->SetStaticMesh(Mesh);
+        Part->SetRelativeLocation(Location);
+        Part->SetRelativeScale3D(Scale);
+        Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Part->SetCastShadow(true);
+    };
+    AddProxyPart(TEXT("ProxyTorso"), CapsuleMesh, FVector(0, 0, 8), FVector(.48f, .48f, .72f));
+    AddProxyPart(TEXT("ProxyHead"), SphereMesh, FVector(0, 0, 76), FVector(.24f, .24f, .24f));
 }
 
 void AAshFighterCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -49,34 +70,32 @@ void AAshFighterCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 
 void AAshFighterCharacter::MoveForward(float Value)
 {
-    if (Controller && FMath::Abs(Value) > KINDA_SMALL_NUMBER)
-    {
-        AddMovementInput(FRotationMatrix(Controller->GetControlRotation()).GetUnitAxis(EAxis::X), Value);
-    }
+    if (!Controller || FMath::IsNearlyZero(Value)) return;
+    const FRotator YawRotation(0.0f, Controller->GetControlRotation().Yaw, 0.0f);
+    AddMovementInput(FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X), Value);
 }
 
 void AAshFighterCharacter::MoveRight(float Value)
 {
-    if (Controller && FMath::Abs(Value) > KINDA_SMALL_NUMBER)
-    {
-        AddMovementInput(FRotationMatrix(Controller->GetControlRotation()).GetUnitAxis(EAxis::Y), Value);
-    }
+    if (!Controller || FMath::IsNearlyZero(Value)) return;
+    const FRotator YawRotation(0.0f, Controller->GetControlRotation().Yaw, 0.0f);
+    AddMovementInput(FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y), Value);
 }
 
 void AAshFighterCharacter::Attack()
 {
-    if (!Controller || !GetWorld()) return;
+    if (!Controller || !GetWorld() || GetWorld()->GetTimeSeconds() < NextAttackTime) return;
+    NextAttackTime = GetWorld()->GetTimeSeconds() + AttackCooldown;
 
     FVector ViewLocation;
     FRotator ViewRotation;
     Controller->GetPlayerViewPoint(ViewLocation, ViewRotation);
     const FVector End = ViewLocation + ViewRotation.Vector() * AttackRange;
-
     FCollisionQueryParams Params(SCENE_QUERY_STAT(AshArenaAttack), false, this);
     FHitResult Hit;
     const bool bHit = GetWorld()->LineTraceSingleByChannel(Hit, ViewLocation, End, ECC_Pawn, Params);
 #if ENABLE_DRAW_DEBUG
-    DrawDebugLine(GetWorld(), ViewLocation, bHit ? Hit.ImpactPoint : End, bHit ? FColor::Orange : FColor::Silver, false, 0.35f, 0, 1.5f);
+    DrawDebugLine(GetWorld(), ViewLocation, bHit ? Hit.ImpactPoint : End, bHit ? FColor::Orange : FColor::Silver, false, 0.2f, 0, 1.5f);
 #endif
     if (bHit && Hit.GetActor())
     {
