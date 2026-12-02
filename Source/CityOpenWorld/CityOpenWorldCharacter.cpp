@@ -3,25 +3,17 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Components/CapsuleComponent.h"
-#include "GameFramework/Controller.h"
-#include "Components/InputComponent.h"
 
 ACityOpenWorldCharacter::ACityOpenWorldCharacter()
 {
-    PrimaryActorTick.bCanEverTick = false;
-
     GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
-    bUseControllerRotationPitch = false;
     bUseControllerRotationYaw = false;
-    bUseControllerRotationRoll = false;
-
     UCharacterMovementComponent* Movement = GetCharacterMovement();
     Movement->bOrientRotationToMovement = true;
     Movement->RotationRate = FRotator(0.0f, 540.0f, 0.0f);
     Movement->JumpZVelocity = 520.0f;
     Movement->AirControl = 0.32f;
     Movement->MaxWalkSpeed = WalkSpeed;
-    Movement->BrakingDecelerationWalking = 1800.0f;
 
     CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
     CameraBoom->SetupAttachment(RootComponent);
@@ -32,14 +24,11 @@ ACityOpenWorldCharacter::ACityOpenWorldCharacter()
 
     FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
     FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
-    FollowCamera->bUsePawnControlRotation = false;
 }
 
 void ACityOpenWorldCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
     Super::SetupPlayerInputComponent(PlayerInputComponent);
-    check(PlayerInputComponent);
-
     PlayerInputComponent->BindAxis(TEXT("MoveForward"), this, &ACityOpenWorldCharacter::MoveForward);
     PlayerInputComponent->BindAxis(TEXT("MoveRight"), this, &ACityOpenWorldCharacter::MoveRight);
     PlayerInputComponent->BindAxis(TEXT("Turn"), this, &APawn::AddControllerYawInput);
@@ -70,22 +59,7 @@ void ACityOpenWorldCharacter::MoveRight(float Value)
     }
 }
 
-void ACityOpenWorldCharacter::TurnAtRate(float Value)
-{
-    AddControllerYawInput(Value * 45.0f * GetWorld()->GetDeltaSeconds());
-}
-
-void ACityOpenWorldCharacter::LookUpAtRate(float Value)
-{
-    AddControllerPitchInput(Value * 45.0f * GetWorld()->GetDeltaSeconds());
-}
-
-void ACityOpenWorldCharacter::StartSprint()
-{
-    GetCharacterMovement()->MaxWalkSpeed = SprintSpeed;
-}
-
-void ACityOpenWorldCharacter::StopSprint()
-{
-    GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
-}
+void ACityOpenWorldCharacter::TurnAtRate(float Value) { AddControllerYawInput(Value * 45.0f * GetWorld()->GetDeltaSeconds()); }
+void ACityOpenWorldCharacter::LookUpAtRate(float Value) { AddControllerPitchInput(Value * 45.0f * GetWorld()->GetDeltaSeconds()); }
+void ACityOpenWorldCharacter::StartSprint() { GetCharacterMovement()->MaxWalkSpeed = SprintSpeed; }
+void ACityOpenWorldCharacter::StopSprint() { GetCharacterMovement()->MaxWalkSpeed = WalkSpeed; }

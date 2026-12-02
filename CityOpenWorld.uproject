@@ -2,12 +2,8 @@
   "FileVersion": 3,
   "EngineAssociation": "5.4",
   "Category": "Games",
-  "Description": "Arabic open-world starter project",
+  "Description": "Professional open-world starter foundation",
   "Modules": [
-    {
-      "Name": "CityOpenWorld",
-      "Type": "Runtime",
-      "LoadingPhase": "Default"
-    }
+    { "Name": "CityOpenWorld", "Type": "Runtime", "LoadingPhase": "Default" }
   ]
 }

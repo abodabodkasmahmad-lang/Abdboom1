@@ -1,23 +1,12 @@
-# مشروع Unreal Engine 5 — بداية العالم المفتوح
+# Unreal Open World Foundation
 
-بدأنا نقل اللعبة من صفحة HTML إلى مشروع **C++ لـ Unreal Engine 5**. هذا هو هيكل تشغيل أولي، وليس نسخة مكتملة أو بمستوى GTA: يتضمن شخصية قابلة للتحكم وإعدادات عرض مناسبة للبدء، بينما الخريطة التفصيلية والمباني الداخلية والأصول الواقعية تحتاج إلى بنائها وإضافتها داخل المحرك.
+Open `CityOpenWorld.uproject` in Unreal Engine 5.4+. The project enables Lumen, ray-traced reflections where supported, virtual shadows, Nanite, and World Partition as foundations for a highly detailed city.
 
-## التشغيل
+## High-level build stages
 
-1. ثبّت Unreal Engine 5.4 أو إصدارًا أحدث، مع Visual Studio 2022 ومكوّنات تط��ير الألعاب بـ C++.
-2. افتح `CityOpenWorld.uproject`، ووافق على إنشاء ملفات المشروع/بناء الوحدة عند الطلب.
-3. إذا لم يفتح مباشرةً: أنشئ ملفات المشروع من قائمة النقر بالزر الأيمن على ملف `.uproject`، ثم افتحه في Unreal Editor.
-4. اضغط **Play**. يوفّر قالب اللعبة شخصية ثالثة الشخصيات؛ وتُضبط الخريطة والمحتويات الإضافية من المحرر.
+1. Add licensed 3D building, vehicle, character, road, and vegetation packs.
+2. Generate a World Partition city map and streaming regions.
+3. Add enterable buildings, interiors, doors, elevators, and collision.
+4. Add traffic, pedestrians, weather, day/night, missions, vehicles, and audio.
 
-## التحكم الأولي
-
-- WASD أو عصا التحكم: حركة.
-- الفأرة: تدوير الكاميرا.
-- Space: قفز.
-- Left Shift: ركض.
-
-## ملاحظات عن الواقعية
-
-- إعدادات Lumen والإضاءة والظلال الافتراضية مفعّلة قدر الإمكان عبر إعدادات المحرك؛ فعالية Nanite وWorld Partition تعتمد على الأصول والخريطة التي تُنشأ داخل Unreal Editor.
-- لا توجد هنا أصول ثلاثية الأبعاد أو خريطة مدينة جاهزة. يمكن إضافة أصول مرخّصة أو مصممة للمشروع، ثم إنشاء خريطة World Partition ومباني ذات غرف وأبواب قابلة للدخول.
-- صفحة HTML القديمة محفوظة كما هي؛ GitHub Pages لا يشغّل مشروع Unreal أو ملفات C++، لذا تُجرّب هذه النسخة محليًا داخل Unreal Editor.
+No commercial GTA map or proprietary assets are included.
