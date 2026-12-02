@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <title>خرائط مرجعية — المدينة الكبرى</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101722;--panel:#192532;--line:#2c3c4b;--text:#f4f7fa;--muted:#b7c4ce;--accent:#65d6b2}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#263a4a,var(--bg) 62%);color:var(--text);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;padding:32px 18px}
+    main{max-width:820px;margin:auto}
+    h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.6rem)}
+    .intro,.notice{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:26px 0}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+    .card h2{font-size:1.15rem;margin:0}
+    .card p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+    a.button{display:inline-block;margin-top:8px;padding:9px 14px;border-radius:10px;background:var(--accent);color:#08241c;text-decoration:none;font-weight:700}
+    a.button:focus-visible{outline:3px solid white;outline-offset:3px}
+    .notice{border-right:3px solid var(--accent);padding:10px 14px;background:#17232d;border-radius:8px}
+    .back{color:var(--accent)}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>خرائط مرجعية للمدينة</h1>
+    <p class="intro">روابط خارجية لخرائط تفاعلية ومراجع تساعدك على استكشاف Los Santos وBlaine County.</p>
+    <section class="grid" aria-label="روابط الخرائط">
+      <article class="card">
+        <h2>Lostgamer</h2>
+        <p>خريطة تفاعلية لـ Grand Theft Auto V.</p>
+        <a class="button" href="https://lostgamer.io/maps/grand-theft-auto-v" target="_blank" rel="noopener noreferrer">افتح الخريطة</a>
+      </article>
+      <article class="card">
+        <h2>GTATracker</h2>
+        <p>خريطة GTA V ومواقعها.</p>
+        <a class="button" href="https://gtatracker.gg/v/maps" target="_blank" rel="noopener noreferrer">افتح الخريطة</a>
+      </article>
+      <article class="card">
+        <h2>IGN</h2>
+        <p>خريطة Los Santos وBlaine County.</p>
+        <a class="button" href="https://www.ign.com/maps/gta-5/los-santos-blaine-county" target="_blank" rel="noopener noreferrer">افتح الخريطة</a>
+      </article>
+      <article class="card">
+        <h2>GTA-5-Map</h2>
+        <p>خريطة مجتمعية تفاعلية للعبة GTA V.</p>
+        <a class="button" href="https://gta-5-map.com/" target="_blank" rel="noopener noreferrer">افتح الخريطة</a>
+      </article>
+    </section>
+    <p class="notice">هذه الصفحة تحفظ الروابط فقط؛ الخرائط نفسها تبقى مستضافة لدى مواقعها، ولم تُنزّل أو تُنسخ ملفاتها إلى المشروع. شروط الاستخدام وحقوق كل خريطة تحددها الجهة المستضيفة.</p>
+    <p><a class="back" href="./city-explorer.html">العودة إلى المدينة التجريبية</a></p>
+  </main>
+</body>
+</html>
